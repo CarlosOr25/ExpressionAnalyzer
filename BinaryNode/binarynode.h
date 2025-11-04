@@ -21,7 +21,7 @@ public:
         if (op == '=') {
             // left must be variable
             VariableNode* var = dynamic_cast<VariableNode*>(left);
-            if (!var) { cerr << "Lado izquierdo no es variable en asignacion\n"; return 0; }
+            if (!var) { /* manejo de error */ }
             double val = right->eval(env);
             env->set(var->get_name(), val);
             return val;
@@ -36,7 +36,7 @@ public:
         }
         return 0;
     }
-    void collect_vars(NameList* list) const override {
+    void collect_vars(ArrayList<string>* list) const override {
         if (left) left->collect_vars(list);
         if (right) right->collect_vars(list);
     }

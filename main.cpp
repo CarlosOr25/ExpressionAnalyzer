@@ -1,4 +1,3 @@
-// main.cpp
 #include "Env/env.h"
 #include "ExpressionParser/expressionparser.h"
 #include "Node/node.h"

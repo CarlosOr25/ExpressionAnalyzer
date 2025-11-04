@@ -8,6 +8,6 @@ public:
     ~NumberNode() {}
     void print(const string& indent = "") const override { cout << indent << value << endl; }
     double eval(Env* /*env*/) override { return value; }
-    void collect_vars(NameList* /*list*/) const override { }
+    void collect_vars(ArrayList<string>* /*list*/) const override { }
 };
 #endif // NUMBERNODE_H

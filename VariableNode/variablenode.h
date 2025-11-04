@@ -1,6 +1,15 @@
+// ...existing code...
 #ifndef VARIABLENODE_H
 #define VARIABLENODE_H
+
 #include "../Node/node.h"
+// Incluir la definición completa de ArrayList para poder usar sus métodos
+#include "../ArrayList/ArrayList.h"
+
+#include <string>
+#include <iostream>
+using namespace std;
+
 class VariableNode : public Node {
     string name;
 public:
@@ -16,6 +25,15 @@ public:
         env->set(name, v);
         return v;
     }
-    void collect_vars(NameList* list) const override { list->add_unique(name); }
+    void collect_vars(ArrayList<string>* list) const override {
+        if (!list) return;
+        int n = list->size();
+        bool found = false;
+        for (int i = 0; i < n; ++i) {
+            if (list->get(i) == name) { found = true; break; }
+        }
+        if (!found) list->add(name);
+    }
 };
+
 #endif // VARIABLENODE_H

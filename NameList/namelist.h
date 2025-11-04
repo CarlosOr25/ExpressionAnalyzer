@@ -2,43 +2,42 @@
 #define NAMELIST_H
 
 #include <iostream>
+#include <string>
+#include "../ArrayList/ArrayList.h"
 
 using namespace std;
 
 class NameList {
-    struct Item { string name; Item* next; Item(const string& n, Item* nx): name(n), next(nx) {} };
-    Item* head;
+    ArrayList<string> data;
 public:
-    NameList(): head(nullptr) {}
-    ~NameList() {
-        Item* it = head;
-        while (it) { Item* nxt = it->next; delete it; it = nxt; }
-    }
+    NameList() {}
+    ~NameList() {}
+
     bool contains(const string& name) const {
-        Item* it = head;
-        while (it) { if (it->name == name) return true; it = it->next; }
+        int n = data.size();
+        for (int i = 0; i < n; ++i) {
+            if (data.get(i) == name) return true;
+        }
         return false;
     }
+
     void add_unique(const string& name) {
-        if (contains(name)) return;
-        head = new Item(name, head);
+        if (!contains(name)) data.add(name);
     }
+
     void remove(const string& name) {
-        Item* it = head; Item* prev = nullptr;
-        while (it) {
-            if (it->name == name) {
-                if (prev) prev->next = it->next; else head = it->next;
-                delete it; return;
-            }
-            prev = it; it = it->next;
+        int n = data.size();
+        for (int i = 0; i < n; ++i) {
+            if (data.get(i) == name) { data.remove(i); return; }
         }
     }
+
     void print() const {
-        Item* it = head;
-        while (it) { cout << it->name << " "; it = it->next; }
+        int n = data.size();
+        for (int i = 0; i < n; ++i) cout << data.get(i) << " ";
         cout << endl;
     }
-    Item* first() const { return head; }
+
 };
 
 #endif // NAMELIST_H
